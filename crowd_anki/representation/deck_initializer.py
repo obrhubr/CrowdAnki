@@ -44,6 +44,7 @@ def from_json(json_dict, deck_metadata=None) -> Deck:
         deck._load_metadata_from_json(json_dict)
 
     deck.notes = [Note.from_json(json_note) for json_note in json_dict["notes"]]
+    deck.media_files = json_dict.get("media_files", [])
     deck.children = [from_json(child, deck_metadata=deck.metadata) for child in json_dict["children"]]
 
     deck.post_import_filter()
